@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: The Night Camp - a calm pines-and-tents grid puzzle for iPhone and iPad. Pitch one tent beside every pine, keep tents apart and match every row and column count across ninety camps in six clearings plus a fresh daily camp. Offline, premium, no ads, no in-app purchases.">
+<title>The Night Camp - A Pines and Tents Puzzle</title>
+<style>
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Gallery Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#071418; --bg2:#102629; --panel:rgba(17,36,38,.92); --panel2:rgba(25,52,50,.86); --line:rgba(52,92,86,.95);
+    --gold:#f3c56e; --gold-hi:#ffe2a6; --brass:#cf924c; --ivory:#f0ecd6; --mint:#9ad8c2; --ember:#d98e58; --text:#f0ecd6; --muted:#96b0a8; --dim:#5f8078; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Gallery Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(760px 520px at 84% 0%, rgba(154,216,194,.13), transparent 64%),
+    radial-gradient(680px 520px at 4% 26%, rgba(243,197,110,.12), transparent 66%),
+    radial-gradient(880px 620px at 50% 96%, rgba(29,80,68,.30), transparent 68%),
+    linear-gradient(180deg, #061216 0%, #102629 52%, #061216 100%); }
+  .bench { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.42; background-image:
+    repeating-linear-gradient(180deg, rgba(154,216,194,.05) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(243,197,110,.045) 0 1px, transparent 1px 64px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(6,18,22,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Gallery Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(243,197,110,.24); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.22em; color:var(--mint); font-weight:400; font-family:"Gallery Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Gallery Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; padding:70px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--brass); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.6vw,108px); line-height:.86; letter-spacing:.005em; font-weight:900; color:var(--ivory); text-shadow:0 0 36px rgba(243,197,110,.20); }
+  h1.title span { display:block; color:var(--gold); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.06em; color:var(--ember); }
+  .alert-line i { width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:600px; color:#dbe7df; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(17,36,38,.82); padding:5px 12px; font-family:"Gallery Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#edf2e4; }
+  .chips li.c { border-color:rgba(243,197,110,.68); color:var(--gold-hi); } .chips li.r { border-color:rgba(207,146,76,.78); color:#f0bd86; } .chips li.a { border-color:rgba(154,216,194,.62); color:var(--mint); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Gallery Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:var(--gold); color:#172a28; border-color:var(--gold); box-shadow:0 0 26px rgba(243,197,110,.20); }
+  .btn.ghost { color:var(--gold-hi); background:rgba(243,197,110,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Gallery Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -6%; background:radial-gradient(circle, rgba(154,216,194,.18), rgba(243,197,110,.12) 56%, transparent 72%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:16px; border:1px solid rgba(243,197,110,.58); box-shadow:0 0 0 1px rgba(154,216,194,.24), 0 22px 54px rgba(0,0,0,.66); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(154,216,194,.66); }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:var(--ivory); }
+  .section-head p { margin:0; color:var(--muted); max-width:840px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:.85; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--gold-hi); } .loop .panel p { margin:0; color:#dbe7df; font-size:15px; }
+  .loop .num { font-family:"Gallery Mono",monospace; display:inline-block; padding:2px 7px; color:#172a28; background:var(--mint); font-size:13px; margin-bottom:10px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:var(--ivory); }
+  .copy p { color:#dbe7df; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#dbe7df; } .copy li { margin-bottom:8px; } .copy li b { color:var(--gold-hi); }
+  .copy .eyebrow { font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(243,197,110,.58); background:linear-gradient(180deg, rgba(25,52,50,.96), rgba(6,18,22,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(243,197,110,.10); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(6,18,22,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Gallery Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.12em; }
+  .chapter b { display:block; color:var(--ivory); font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--gold); } .chapter.c2 { border-top:2px solid var(--mint); } .chapter.c3 { border-top:2px solid #d98e58; }
+  .chapter.c4 { border-top:2px solid #cf924c; } .chapter.c5 { border-top:2px solid #84b9a6; } .chapter.c6 { border-top:2px solid #ffe2a6; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(17,36,38,.78); }
+  .stat b { display:block; font-family:"Gallery Mono",monospace; font-size:32px; color:var(--gold-hi); line-height:1; font-weight:400; } .stat span { font-family:"Gallery Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(17,36,38,.82); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(243,197,110,.24); } .gallery figcaption { padding:8px 4px 3px; font-family:"Gallery Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#dbe7df; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--mint); } .modes .panel:nth-child(3)::before { background:var(--ember); }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:680px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#edf2e4; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="bench"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Night Camp icon"><span>THE NIGHT CAMP<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#clearings">Six clearings</a><a href="#gallery">Screens</a><a href="#daily">Daily camp</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 09</div>
+    <h1 class="title">THE NIGHT<span>CAMP</span></h1>
+    <div class="alert-line"><i></i>NINETY CAMPS - ONE TENT PER PINE - SIX CLEARINGS</div>
+    <p class="lede">A quiet forest clearing dotted with pines. Every pine needs exactly one tent on a side-neighbor cell, every tent belongs to exactly one pine, no two tents may touch even diagonally, and the numbers beside each row and column count the tents in that line. Tap open ground to pitch a tent or note a fern marker, and close the camp when every rule agrees.</p>
+    <ul class="chips"><li class="c">90 camps</li><li class="r">6 clearings</li><li class="a">8 camp notes</li><li>366 daily camps</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the camps</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Camp 1 fresh: a four by four forest clearing with fixed pines and row and column counts">
+    <img class="shift" src="web/shots/shot-04.jpg" alt="Camp 5 solved with a CLEAR PITCH overlay after three taps at par">
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Read the pines. Pitch the tents. Settle every count.</h2><p>Every camp is a small grid of forest ground. Pines are fixed. Each pine needs one adjacent tent, each tent needs one adjacent pine, no two tents may touch in any of eight directions, and the numbers beside each row and column are the exact tent counts for that line. No move is random, no camp is timed, and every camp has exactly one answer.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Read a pine and its counts</h3><p>A pine with only one free side-neighbor must take its tent there. A row or column count of zero clears a whole line, while a count equal to the remaining open cells fills them all. Compare both ends of every line before placing.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Tap open ground</h3><p>Each tap cycles open grass to a tent, then a fern marker, then open grass again. A fern marker only notes ruled-out ground and never affects the solution. Pines never move and ignore taps. Duplicate or touching tents outline in red while you work.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Close the camp</h3><p>When every pine is paired, every tent stands alone and every row and column count agrees, the camp closes. Each tap costs one turn: finish at par for CLEAR PITCH, within four extra taps for STEADY PITCH, or anywhere inside the budget for LATE PITCH. Run out and the board reads PITCH SPENT; tap UNDO or RESTART.</p></div>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Campaign camps</span></div><div class="stat"><b>6</b><span>Clearings</span></div><div class="stat"><b>8</b><span>Camp notes</span></div><div class="stat"><b>366</b><span>Daily camps</span></div></div>
+</div></section>
+
+<section id="clearings"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six clearings</div><h2>From a four-by-four kindling clearing to a seven-by-seven night camp.</h2><p>Each clearing holds fifteen camps. Early clearings teach the pairing and line counts on four-by-four ground. Later clearings grow to five, six and seven rows, add more pines and tents, and ask you to hold longer chains of row and column deductions in mind.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>CLEARING I / 15 CAMPS / 4x4 / 2-3 TENTS</span><b>The Kindling</b><small>A small clearing. One tent per pine.</small></div>
+    <div class="chapter c2"><span>CLEARING II / 15 CAMPS / 4-5 GRID / 3-4 TENTS</span><b>The Pine Row</b><small>More pines. Read the row counts.</small></div>
+    <div class="chapter c3"><span>CLEARING III / 15 CAMPS / 5x5 / 3-4 TENTS</span><b>The Lantern Path</b><small>Tents stand apart, even at corners.</small></div>
+    <div class="chapter c4"><span>CLEARING IV / 15 CAMPS / 5-6 GRID / 4-5 TENTS</span><b>The River Bank</b><small>Bigger ground. Counts narrow the bank.</small></div>
+    <div class="chapter c5"><span>CLEARING V / 15 CAMPS / 6x6 / 5-6 TENTS</span><b>The High Ridge</b><small>A longer ridge. Fewer easy rows.</small></div>
+    <div class="chapter c6"><span>CLEARING VI / 15 CAMPS / 6-7 GRID / 6-7 TENTS</span><b>The Night Camp</b><small>Every pine paired. Every tent apart.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A forest grid that fits in one hand.</h2><p>Deep pine night, warm lantern gold and mint pines. Every screen is drawn live at device resolution: fixed pines are layered evergreen trees, tents are amber canvas with a teal pennant, fern markers are crossed sprigs, and row and column counts show current over target on all four sides. Shape, icon and position carry the meaning, so nothing depends on colour alone.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="The Night Camp title screen with a round midnight medallion showing pines and a tent"><figcaption>The Night Camp / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Camp 1 fresh on a four by four forest clearing"><figcaption>Camp 1 / fresh</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Camp 5 partway through with tents pitched and fern markers noted"><figcaption>Camp 5 / midway</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Camp 5 closed with a CLEAR PITCH overlay"><figcaption>Clear pitch / par in three</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Clearing II camp 16 with pines along the top row"><figcaption>Clearing II / The Pine Row</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Clearing IV camp 46 on a larger forest grid"><figcaption>Clearing IV / The River Bank</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Final camp 90 on a six by six grid"><figcaption>Camp 90 / The Night Camp</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="The Camp Ledger with clearing selection"><figcaption>The Ledger / six clearings</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="How to Play manual with five rules and a legend"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Camp Notes showing filed forest notes"><figcaption>Camp Notes / eight notes</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="Camp note detail for The High Ridge"><figcaption>Note file / The High Ridge</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily camp for 30 December"><figcaption>Daily camp / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily camp</div>
+    <h3>One fresh camp every day.</h3>
+    <p>Each calendar date selects its own forest grid, pines and unique solution from a fixed seed, so every player gets the same board on the same day. All 366 dates of the leap year are covered, including 29 February. There is no streak to lose and no timer to beat.</p>
+    <ul><li><b>Camp Notes:</b> eight original forest notes, each with a name, a rule and a short field note. Clearing the first camp of each clearing files six notes, and camps 7 and 14 in the first clearing file the last two.</li><li><b>CLEAR PITCH, STEADY PITCH or LATE PITCH:</b> match par for the clean mark, finish within four extra taps for steady, or close the camp inside its budget. Every camp can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Tent taps, soft forest tones and clear-pitch chimes are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily camp screen for 30 December"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for careful reading</div><h2>Small enough for a coffee break. Deep enough for a long evening.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>One answer per camp</h3><p>Every campaign camp and every daily camp was built with a stored answer and then checked by an independent exhaustive search. A board enters the game only when exactly one tent layout matches every pine, every no-touch rule and every row and column count, and par is exactly the final number of tents.</p><small>No guessing, no second answer, no dead-end camps.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every camp gives eight spare turns beyond par. If the counter runs out, UNDO lifts the last tap and RESTART returns every open cell to grass, with pines fixed in place. Nothing is lost and no camp is ever locked out.</p><small>All 90 campaign camps and 366 daily camps are verified by independent exhaustive search.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 campaign camps, 366 daily camps and eight camp notes are on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap.</p><small>All clearings, pines, tents, notes and rules are original puzzle fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The fire is lit. Read the first pine.</h2><p>No real forest, campground or outdoor activity appears in The Night Camp. Just ninety fictional forest camps, five short rules and eight notes waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 The Night Camp / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

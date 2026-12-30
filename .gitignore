@@ -1,0 +1,9 @@
+.godot/
+build/
+*.pyc
+__pycache__/
+shots/
+shots_tall/
+shots_wide/
+store/
+docs/contact_sheet.png

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - The Night Camp</title>
+<style>
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Gallery Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#071418; --panel:rgba(17,36,38,.92); --line:rgba(52,92,86,.95); --gold:#f3c56e; --gold-hi:#ffe2a6; --brass:#cf924c; --ivory:#f0ecd6; --mint:#9ad8c2; --ember:#d98e58; --text:#f0ecd6; --muted:#96b0a8; --dim:#5f8078; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(154,216,194,.13), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(243,197,110,.10), transparent 65%), linear-gradient(180deg,#061216,#102629 55%,#061216); color:var(--text); font-family:"Gallery Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(6,18,22,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Gallery Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--mint); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--gold); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:var(--ivory); }
+  .lede { font-size:18px; color:#dbe7df; margin:0 0 24px; }
+  .contact { border:1px solid rgba(243,197,110,.6); background:linear-gradient(135deg, rgba(243,197,110,.11), rgba(17,36,38,.88)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Gallery Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:var(--ivory); padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#dbe7df; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#dbe7df; } .faq li { margin-bottom:6px; } .faq li b { color:var(--gold-hi); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#edf2e4; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Night Camp icon"><span>THE NIGHT CAMP<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Read the pines. Pitch the tents. Settle the counts.</h1>
+  <p class="lede">The Night Camp is a solo offline pines-and-tents puzzle. If a camp looks stuck or a tap does not change the ground the way you expected, start here. Every rule is also one tap away in HOW TO PLAY inside the game.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the camp number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I play a camp?</h2>
+    <p>Each camp is a grid of forest ground with fixed pines. Every pine needs exactly one tent on a cell that shares a side with it. Every tent belongs to exactly one pine. No two tents may touch, not even diagonally. The numbers beside each row and column are the exact number of tents in that line. The camp closes when every pine is paired, every tent is alone and every count agrees.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>How do I place or remove a tent?</h2>
+    <p>Tap open ground to cycle it through three states: tent, fern marker, open grass. A fern marker is only a personal note that the cell is ruled out; it never counts as a tent and never blocks a solution. Pines are fixed and ignore taps. Each tap costs one turn. If tents would touch or would overload a pine or a count, the offending cells outline in red while you work.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>What are turns, par and the camp budget?</h2>
+    <p>Each tap on an open cell costs one turn. Par equals the final number of tents on the board, because a clean solution pitches each tent in one tap and never needs a fern marker. Every camp gives eight spare turns beyond par, so the budget is par plus eight. The top bar shows TURNS used out of the budget and PAR. If the counter reaches the budget before the camp closes, the board reads PITCH SPENT; tap UNDO to lift the last turn or RESTART to return every open cell to grass with pines fixed in place. Neither costs anything.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What is the difference between CLEAR PITCH, STEADY PITCH and LATE PITCH?</h2>
+    <p>Closing the camp in exactly par turns earns CLEAR PITCH. Closing within four extra taps over par earns STEADY PITCH. Closing anywhere else inside the budget earns LATE PITCH. You can replay any camp from its cleared view and a better rating replaces the old one.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>How many camps, clearings and camp notes are there?</h2>
+    <p>There are 90 campaign camps across six clearings of fifteen: <b>The Kindling</b> (4x4, 2-3 tents), <b>The Pine Row</b> (4-5 grid, 3-4 tents), <b>The Lantern Path</b> (5x5, 3-4 tents), <b>The River Bank</b> (5-6 grid, 4-5 tents), <b>The High Ridge</b> (6x6, 5-6 tents) and <b>The Night Camp</b> (6-7 grid, 6-7 tents). The eight camp notes are <b>The First Tent</b>, <b>The Only Neighbor</b>, <b>The Row Count</b>, <b>The Diagonal Rule</b>, <b>The High Ridge</b>, <b>The Return Trail</b>, <b>The Evening Fire</b> and <b>The Night Camp</b>.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What does the Camp Notes screen do?</h2>
+    <p>Clearing the first camp of each clearing files that clearing's note. Camps 7 and 14 in the first clearing file The Return Trail and The Evening Fire, so the full set of eight is reachable inside the campaign. A note file records the note name, the rule and a short field note. Locked cards are dimmed and ignore taps.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>What is the Daily Camp?</h2>
+    <p>One seeded camp for each calendar date, the same for every player. All 366 dates of the year, including 29 February, each have their own board and unique solution. It uses the same rules as the campaign. Closing it stores the best rating you have earned that date; there is no streak, no timer and no penalty for missing a day. Open it from the title screen at any time to see your stored result or replay it.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>Are these real forests or real camping advice?</h2>
+    <p>No. Every clearing, camp, pine, tent, note and rule in The Night Camp is original puzzle fiction written for the game. The camps are made-up grid puzzles, not diagrams of a real forest, campground or trail, and nothing in the game is advice about camping, forestry, navigation, outdoors survival or safety. No real forest, company, person, event or document is referenced.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. The Night Camp is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap. You can also switch the synthesized sound effects on or off in SETTINGS. Deleting and reinstalling the app also resets progress to a clean profile.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Accessibility and readability</h2>
+    <p>Every cell state is readable without colour alone: pines are layered evergreen trees, tents are amber canvas triangles with a teal pennant, fern markers are crossed sprigs, and row and column counts show numerals on all four sides. Invalid cells also show a red outline and a cross, so colour is never the only cue. Sound is optional. The layout reflows for tall phones and tablets.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>I think a camp cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign camp and every daily camp was built with a stored answer and is independently checked by an exhaustive search; a board enters the game only when exactly one tent layout matches every pine, every no-touch rule and every row and column count. Before each build the rule engine is re-checked by more than 31,000 automated rule assertions, the interface passes several hundred automated UI checks, and the full 90-camp campaign is solved end-to-end in the automated UI test. If a camp looks impossible, first tap RESTART to open its original board, then work from pines with the fewest free neighbors and from rows or columns with the tightest counts. If it still fails, email the camp number or daily date, a screenshot and your device details.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 The Night Camp / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>
